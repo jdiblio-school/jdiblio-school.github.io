@@ -1,141 +1,187 @@
 <!DOCTYPE html>
 <html>
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Jeffrey Home</title>
+
+  <!--Google Fonts-->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DynaPuff:wght@400..700&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
+    rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Chelsea+Market&family=DynaPuff:wght@400..700&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
+    rel="stylesheet">
+
+
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" />
 </head>
+
 <body>
+  <!--nav bar-->
+  <div class="navbar">
+    <h1>Jeffrey</h1>
 
-  <div>
-    <a href="index.html">Jeffrey</a>
-    <ul>
-      <li><a href="index.html">Home</a></li>
-      <li><a href="code.html">Code</a></li>
-      <li><a href="life.html">Life Story</a></li>
-      <li><a href="future.html">Future Board</a></li>
-    </ul>
-  </div>
-
-  <div>
-    <div>
-      <p>Coder, Builder, Maryland to California</p>
-      <h1>Hi, I'm Jeffrey. I build games, mazes, and AI that plays.</h1>
-      <p>This is my corner of the internet: the things I've coded, the road that got me here, and everything I'm aiming for next.</p>
-      <a href="code.html">See what I've built</a>
-      <a href="life.html">Read my story</a>
+    <input type="checkbox" id="menucheck">
+    <label for="menucheck" class="menubutton">
+      <span class="bars">☰</span>
+      <span class="x">✕</span>
+    </label>
+    <div class="menu">
+      <ul class="menulist">
+        <li class="menulink"><a class="a" href="index.html">Home</a></li>
+        <li class="menulink"><a class="a" href="future.html">Future</a></li>
+        <li class="menulink"><a class="a" href="code.html">Code Projects</a></li>
+        <li class="menulink"><a class="a" href="life.html">Life Story</a></li>
+      </ul>
     </div>
   </div>
 
-  <div>
-    <h2>A few highlights.</h2>
-    <p>The quick version. Click any card to read more.</p>
 
-    <div>
-      <div>
-        <h3>3+</h3>
-        <p>games and projects made</p>
+  <div class="introbox">
+    <p>Coder, Builder, Coast to Coast, What Else?</p>
+    <h1>Hi, I'm Jeffrey. I build Games, Websites, and an Mario AI</h1>
+    <p>This is my corner of the internet. Here, yo'll find the things I've built, what I want to build, and my life
+      story of how I went from knowing nothing, to building many things</p>
+    <div class="buttonrow">
+      <a class="button1" href="code.html">See what I've built</a>
+      <a class="button1 button2" href="life.html">Read my story</a>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>A few highlights.</h2>
+    <p class="subtitle">Click any card to read more.</p>
+
+    <div class="stats">
+      <div class="statbox">
+        <h3>8</h3>
+        <p>games and projects I've made</p>
       </div>
-      <div>
+      <div class="statbox">
         <h3>1</h3>
         <p>AI that learned to play a game</p>
       </div>
-      <div>
+      <div class="statbox">
         <h3>2</h3>
         <p>coasts called home</p>
       </div>
-      <div>
+      <div class="statbox">
         <h3>∞</h3>
         <p>ideas on the Future Board</p>
       </div>
     </div>
 
-    <div>
-      <a href="code.html">
-        <p>from fish to AI</p>
+
+    <div class="cardrow">
+      <a class="card" href="code.html">
+        <p class="badge">from fish to AI</p>
         <h3>The Code</h3>
-        <p>Every project, from my first game to Super Mario AI 1.0.</p>
+        <p>Every project, from my first game to Super Mario AI 1.7.</p>
       </a>
-      <a href="life.html">
-        <p>coast to coast</p>
+      <a class="card" href="life.html">
+        <p class="badge">coast to coast</p>
         <h3>Life Story</h3>
         <p>Maryland to California: the ups, the downs, and the people.</p>
       </a>
-      <a href="future.html">
-        <p>what's next</p>
+      <a class="card" href="future.html">
+        <p class="badge">what's next</p>
         <h3>Future Board</h3>
         <p>The goals, dreams, and side quests I'm chasing.</p>
       </a>
     </div>
   </div>
 
-  <div>
-    <h2>How I got <em>here.</em></h2>
-    <p>My life so far, one stop at a time.</p>
+  <div class="section">
+    <h2>How I got here.</h2>
+    <p class="subtitle">My life so far, one stop at a time.</p>
 
-    <div>
+    <div class="timeline">
 
-      <div>
-        <div>1</div>
-        <h3>Growing up in Maryland</h3>
-        <p>where it all started 2012</p>
-        <p>Where I grew up, the people who shaped me, and the first time I got curious about how things work.</p>
-        <a href="life.html">Read chapter one</a>
+      <div class="step left">
+        <div class="number">1</div>
+        <div class="steptext">
+          <h3>Growing up in Maryland</h3>
+          <p class="badge">where it all started 2012</p>
+          <p>Where I grew up, the people who shaped me, and the first time I got curious about how things work.</p>
+          <a class="steplink" href="life.html">Read chapter one</a>
+        </div>
       </div>
 
-      <div>
-        <div>2</div>
-        <h3>My first game: Fish Eat Fish</h3>
-        <p>first lines of code 2020</p>
-        <p>Eat the smaller fish, avoid the bigger ones, grow. Simple, buggy, and the moment coding clicked for me.</p>
-        <a href="code.html">See the project</a>
+      <div class="step right">
+        <div class="number">2</div>
+        <div class="steptext">
+          <h3>My first game: Fish Eat Fish</h3>
+          <p class="badge">first lines of code 2020</p>
+          <p>Eat the smaller fish, avoid the bigger ones, grow. Simple, buggy, and the moment coding exited me instead
+            of just an assignment.</p>
+          <a class="steplink" href="code.html">See the project</a>
+        </div>
       </div>
 
-      <div>
-        <div>3</div>
-        <h3>start teaching a computer to play: Super Mario AI 1.0</h3>
-        <p>my biggest build yet 2025</p>
-        <p>An AI that learns to beat platformer levels on its own. Tons of failed runs before the first real win.</p>
-        <a href="code.html">See the project</a>
+      <div class="step left">
+        <div class="number">3</div>
+        <div class="steptext">
+          <h3>Start teaching a computer to play: Super Mario AI 1.7</h3>
+          <p class="badge">my biggest build yet 2025</p>
+          <p>An AI that learns to beat platformer levels on its own. Tons of failed versions before the first real win.
+          </p>
+          <a class="steplink" href="code.html">See the project</a>
+        </div>
       </div>
 
-      <div>
-        <div>4</div>
-        <h3>The big move to California</h3>
-        <p>new coast, new chapter 2026</p>
-        <p>Packing up and starting over across the country. Hard at first, and one of the best things that happened to me.</p>
-        <a href="life.html">Read about the move</a>
+      <div class="step right">
+        <div class="number">4</div>
+        <div class="steptext">
+          <h3>The big move to California</h3>
+          <p class="badge">new coast, new chapter 2026</p>
+          <p>Packing up and starting over across the country. Hard at first, and one of the best things that happened
+            to me.</p>
+          <a class="steplink" href="life.html">Read about the move</a>
+        </div>
       </div>
 
-      <div>
-        <div>5</div>
-        <h3>Leveling up: Gnome Maze</h3>
-        <p>a real game with levels 2026</p>
-        <p>Mazes, a gnome, and my first time thinking about level design and making something fun for other people.</p>
-        <a href="code.html">See the project</a>
+      <div class="step left">
+        <div class="number">5</div>
+        <div class="steptext">
+          <h3>Gnome Maze</h3>
+          <p class="badge">a real game with levels 2026</p>
+          <p>The first game I actually felt exited to build, create, and figure out. Mazes, a gnome, and my first time
+            thinking about level design, making something fun for other people, and using Javascript.
+          </p>
+          <a class="steplink" href="code.html">See the project</a>
+        </div>
       </div>
 
-      <div>
-        <div>6</div>
-        <h3>What comes next</h3>
-        <p>the story isn't finished</p>
-        <p>Bigger projects, new places, and goals I haven't reached yet.</p>
-        <a href="future.html">See the Future Board</a>
+      <div class="step right nextstep">
+        <div class="number">6</div>
+        <div class="steptext">
+          <h3>What comes next</h3>
+          <p class="badge">the story isn't finished</p>
+          <p>Bigger projects, new places, and goals I haven't reached yet.</p>
+          <a class="steplink" href="future.html">See the Future Board</a>
+        </div>
       </div>
 
     </div>
   </div>
 
-  <div>
+  <div class="footer">
     <p>copyright 2026 Jeffrey</p>
-    <a href="index.html">Home</a>
-    <a href="code.html">Code</a>
-    <a href="life.html">Life Story</a>
-    <a href="future.html">Future Board</a>
+    <div>
+      <a href="index.html">Home</a>
+      <a href="code.html">Code</a>
+      <a href="life.html">Life Story</a>
+      <a href="future.html">Future Board</a>
+    </div>
   </div>
 
 </body>
+
 </html>
-
-
