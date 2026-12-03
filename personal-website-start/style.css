@@ -1,16 +1,20 @@
 body {
   margin: 0;
   color: #e6f4f1;
-  background: linear-gradient(#0a1f2e, #12354a 40%, #1f5f6b) fixed;
+  background-image: url(aHR0cHM6Ly9iLnN0YWJsZWNvZy5jb20vNjMwNjQ4ZDQtNTU3Ny00YmNmLTg4OGMtZGYzYWUyYzg3ZmQxLmpwZWc.webp);
 }
 
-h1, h2, h3 {
+h1,
+h2,
+h3 {
   font-family: DynaPuff;
   text-align: center;
   margin: 10px 0;
 }
 
-h1, h2, .statbox h3 {
+h1,
+h2,
+.statbox h3 {
   color: #8fe3d6;
   text-shadow: 3px 3px 0 #0a1f2e;
 }
@@ -67,7 +71,7 @@ a {
   transition: 0.3s;
 }
 
-#menucheck:checked ~ .menu {
+#menucheck:checked~.menu {
   clip-path: circle(75%);
 }
 
@@ -84,7 +88,8 @@ a {
   white-space: nowrap;
 }
 
-.menulink:hover, .footer a:hover {
+.menulink:hover,
+.footer a:hover {
   color: #8fe3d6;
 }
 
@@ -104,20 +109,24 @@ a {
   border: 3px solid #8fe3d6;
 }
 
-#menucheck:checked ~ .menubutton {
+#menucheck:checked~.menubutton {
   background: white;
   color: #12354a;
 }
 
-.x, #menucheck:checked ~ .menubutton .bars {
+.x,
+#menucheck:checked~.menubutton .bars {
   display: none;
 }
 
-#menucheck:checked ~ .menubutton .x {
+#menucheck:checked~.menubutton .x {
   display: inline;
 }
 
-.introbox, .statbox, .card, .step {
+.introbox,
+.statbox,
+.card,
+.step {
   padding: 25px;
   background-color: #12354a;
   border: 4px solid #0a1f2e;
@@ -125,7 +134,10 @@ a {
   box-shadow: 6px 6px 0 #0a1f2e;
 }
 
-.introbox, .statbox, .card, .steptext {
+.introbox,
+.statbox,
+.card,
+.steptext {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -151,7 +163,9 @@ a {
   border-radius: 20px;
 }
 
-.buttonrow, .stats, .cardrow {
+.buttonrow,
+.stats,
+.cardrow {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
@@ -173,7 +187,8 @@ a {
   box-shadow: none;
 }
 
-.button2, .card {
+.button2,
+.card {
   background-color: #e6f4f1;
   color: #12354a;
 }
@@ -189,7 +204,8 @@ a {
   margin-bottom: 30px;
 }
 
-.statbox, .card {
+.statbox,
+.card {
   flex: 1 1 200px;
 }
 
@@ -299,7 +315,8 @@ a {
     align-items: center;
   }
 
-  .steptext, .left .steptext {
+  .steptext,
+  .left .steptext {
     align-items: center;
     text-align: center;
   }
