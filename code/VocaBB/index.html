@@ -1,0 +1,827 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Roots Interactive Quiz + Sentences</title>
+    <style>
+         :root {
+            --ink: #0f172a;
+            --muted: #475569;
+            --line: #e2e8f0;
+            --accent-start: #0ea5e9;
+            --accent-end: #0284c7;
+            --ok: #16a34a;
+            --bad: #dc2626;
+            --bg: #ffffff;
+            --label-width: 170px;
+            --bg-top: #f8fbff;
+            /* page background gradient top */
+            --bg-bottom: #eef6ff;
+            /* page background gradient bottom */
+        }
+        
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+            background: linear-gradient( 180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+            color: var(--ink);
+            font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+        }
+        
+        .wrap {
+            max-width: 920px;
+            margin: 28px auto 80px;
+            padding: 0 20px;
+        }
+        
+        .brand {
+            background: linear-gradient( 90deg, var(--accent-start) 0%, var(--accent-end) 100%);
+            color: #fff;
+            padding: 14px 18px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            box-shadow: 0 6px 18px rgba(2, 20, 48, 0.08);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+        
+        .brand h1 {
+            margin: 0;
+            font-size: 20px;
+            letter-spacing: 0.2px;
+            font-weight: 700;
+        }
+        
+        .settings-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            background: transparent;
+            border: none;
+            padding: 6px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+        
+        .settings-btn svg {
+            width: 20px;
+            height: 20px;
+            display: block;
+            filter: drop-shadow(0 1px 0 rgba(0, 0, 0, 0.08));
+        }
+        
+        .settings-btn:hover {
+            opacity: 0.95;
+            transform: translateY(-1px);
+        }
+        
+        .card {
+            background: #ffffff;
+            border: 1px solid rgba(2, 6, 23, 0.04);
+            border-radius: 14px;
+            box-shadow: 0 6px 18px rgba(2, 20, 48, 0.04);
+            margin: 18px 0;
+            overflow: hidden;
+        }
+        
+        .banner {
+            background: linear-gradient( 90deg, var(--accent-start), var(--accent-end));
+            color: #fff;
+            padding: 12px 16px;
+            font-weight: 700;
+        }
+        
+        .content {
+            padding: 18px;
+        }
+        /* layout: use a vertical list container (.grid-2) and each .row defines two columns
+	so labels and inputs stay aligned and consistent down the page */
+        
+        .grid-2 {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        
+        .week-label {
+            font-weight: 700;
+            color: var(--accent-start);
+            padding: 8px 4px;
+            margin-top: 6px;
+            margin-bottom: 6px;
+            display: block;
+            font-size: 16px;
+        }
+        
+        .row {
+            display: grid;
+            grid-template-columns: var(--label-width) 1fr;
+            align-items: center;
+            gap: 10px;
+            min-height: 44px;
+        }
+        
+        .row>div {
+            word-break: break-word;
+            padding: 6px 4px;
+        }
+        /* left column label styling */
+        
+        .row>div {
+            font-weight: 600;
+            color: var(--muted);
+            font-size: 15px;
+        }
+        
+        .row {
+            padding: 8px 0;
+        }
+        
+        .row:not(:last-child) {
+            border-bottom: 1px solid rgba(2, 6, 23, 0.03);
+        }
+        
+        input.quiz,
+        input.letter,
+        textarea.sentence {
+            width: 100%;
+            box-sizing: border-box;
+            border: 1px solid rgba(2, 6, 23, 0.06);
+            background: #fbfdff;
+            font: inherit;
+            padding: 10px 12px;
+            border-radius: 10px;
+            box-shadow: 0 1px 2px rgba(2, 6, 23, 0.03), inset 0 0 0 1px rgba(2, 6, 23, 0.03);
+            transition: box-shadow 0.15s, background 0.15s, transform 0.06s;
+            min-height: 40px;
+        }
+        
+        input.quiz:focus,
+        input.letter:focus,
+        textarea.sentence:focus {
+            outline: none;
+            box-shadow: 0 0 0 4px rgba(14, 165, 233, 0.12);
+            background: #f0f9ff;
+        }
+        
+        input.letter {
+            max-width: 80px;
+            text-transform: uppercase;
+            text-align: center;
+        }
+        
+        .hint {
+            color: var(--muted);
+            font-size: 14px;
+            margin: 6px 0 0;
+        }
+        
+        .ok {
+            background: #ecfdf5 !important;
+            box-shadow: inset 0 0 0 2px #16a34a !important;
+            color: #065f46;
+        }
+        
+        .bad {
+            background: #fef2f2 !important;
+            box-shadow: inset 0 0 0 2px #dc2626 !important;
+            color: #7f1d1d;
+        }
+        
+        textarea.sentence {
+            min-height: 100px;
+            resize: vertical;
+        }
+        
+        @media (max-width: 560px) {
+            /* Stack each row on small screens: label above input */
+            .row {
+                grid-template-columns: 1fr;
+                grid-auto-rows: auto;
+                align-items: start;
+            }
+            .row>div {
+                padding-bottom: 6px;
+            }
+            .week-label {
+                font-size: 16px;
+                margin-top: 10px;
+                margin-bottom: 6px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="brand">
+        <h1>Week 7-8 Roots — Interactive Quiz</h1>
+        <a class="settings-btn" href="settings.html" title="Settings">
+            <!-- simple gear icon -->
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path
+            d="M12 15.5A3.5 3.5 0 1 0 12 8.5a3.5 3.5 0 0 0 0 7z"
+            fill="currentColor"
+            opacity="0.95"
+          />
+          <path
+            d="M19.4 13.5c.04-.5.06-1 .06-1.5s-.02-1-.06-1.5l2.1-1.6a.5.5 0 0 0 .12-.64l-2-3.5a.5.5 0 0 0-.6-.22l-2.5 1a7.9 7.9 0 0 0-1.6-.9l-.4-2.6A.5.5 0 0 0 13.7 1h-3.4a.5.5 0 0 0-.5.42l-.4 2.6c-.56.23-1.08.52-1.58.86l-2.5-1a.5.5 0 0 0-.6.22l-2 3.5a.5.5 0 0 0 .12.64L4.6 10c-.04.5-.06 1-.06 1.5s.02 1 .06 1.5L2.56 14.6a.5.5 0 0 0-.12.64l2 3.5c.14.25.43.36.7.28l2.5-1c.5.34 1.02.63 1.58.86l.4 2.6c.05.26.27.42.5.42h3.4c.26 0 .46-.16.5-.42l.4-2.6c.56-.23 1.08-.52 1.6-.86l2.5 1c.27.09.56-.03.7-.28l2-3.5a.5.5 0 0 0-.12-.64L19.4 13.5z"
+            fill="currentColor"
+            opacity="0.85"
+          />
+        </svg>
+        </a>
+    </div>
+    <div class="wrap">
+        <!-- I. Root Meanings -->
+        <div class="card">
+            <div class="banner">I. Root Meanings</div>
+            <div class="content">
+                <p class="hint">
+                    Press Enter in a box to check answer. Delete to try again.
+                </p>
+                <div class="grid-2">
+                    <h3 class="week-label">Week 1</h3>
+                    <div class="row">
+                        <div>ant, anti</div>
+                        <input class="quiz" data-answers="against opposite" />
+                    </div>
+                    <div class="row">
+                        <div>hyper</div>
+                        <input class="quiz" data-answers="too much excess" />
+                    </div>
+                    <div class="row">
+                        <div>hypo</div>
+                        <input class="quiz" data-answers="too little under" />
+                    </div>
+                    <div class="row">
+                        <div>loqu, loc</div>
+                        <input class="quiz" data-answers="speech thought" />
+                    </div>
+                    <div class="row">
+                        <div>mag, magn</div>
+                        <input class="quiz" data-answers="great" />
+                    </div>
+                    <h3 class="week-label">Week 2</h3>
+                    <div class="row">
+                        <div>grav</div>
+                        <input class="quiz" data-answers="heavy" />
+                    </div>
+                    <div class="row">
+                        <div>man</div>
+                        <input class="quiz" data-answers="hand" />
+                    </div>
+                    <div class="row">
+                        <div>neo</div>
+                        <input class="quiz" data-answers="new" />
+                    </div>
+                    <div class="row">
+                        <div>phil</div>
+                        <input class="quiz" data-answers="love" />
+                    </div>
+                    <div class="row">
+                        <div>sub</div>
+                        <input class="quiz" data-answers="under" />
+                    </div>
+                    <h3 class="week-label">Week 3</h3>
+                    <div class="row">
+                        <div>culp</div>
+                        <input class="quiz" data-answers="blame fault" />
+                    </div>
+                    <div class="row">
+                        <div>fus</div>
+                        <input class="quiz" data-answers="pour" />
+                    </div>
+                    <div class="row">
+                        <div>luc, lum</div>
+                        <input class="quiz" data-answers="light" />
+                    </div>
+                    <div class="row">
+                        <div>mor, mort</div>
+                        <input class="quiz" data-answers="dead" />
+                    </div>
+                    <div class="row">
+                        <div>nat, nasc</div>
+                        <input class="quiz" data-answers="born" />
+                    </div>
+                    <h3 class="week-label">Week 4</h3>
+                    <div class="row">
+                        <div>astr, aster</div>
+                        <input class="quiz" data-answers="star" />
+                    </div>
+                    <div class="row">
+                        <div>ab</div>
+                        <input class="quiz" data-answers="from away apart" />
+                    </div>
+                    <div class="row">
+                        <div>bene, bon</div>
+                        <input class="quiz" data-answers="good" />
+                    </div>
+                    <div class="row">
+                        <div>mal</div>
+                        <input class="quiz" data-answers="bad" />
+                    </div>
+                    <div class="row">
+                        <div>cor, cardi</div>
+                        <input class="quiz" data-answers="heart" />
+                    </div>
+                    <h3 class="week-label">Week 5</h3>
+                    <div class="row">
+                        <div>cogn, gno</div>
+                        <input class="quiz" data-answers="know" />
+                    </div>
+                    <div class="row">
+                        <div>contra, contro</div>
+                        <input class="quiz" data-answers="against" />
+                    </div>
+                    <div class="row">
+                        <div>ambi, amphi</div>
+                        <input class="quiz" data-answers="both" />
+                    </div>
+                    <div class="row">
+                        <div>duc, duct</div>
+                        <input class="quiz" data-answers="lead" />
+                    </div>
+                    <div class="row">
+                        <div>ced, cess</div>
+                        <input class="quiz" data-answers="yield go" />
+                    </div>
+                    <h3 class="week-label">Week 6</h3>
+                    <div class="row">
+                        <div>uni</div>
+                        <input class="quiz" data-answers="one" />
+                    </div>
+                    <div class="row">
+                        <div>dox</div>
+                        <input class="quiz" data-answers="opinion praise" />
+                    </div>
+                    <div class="row">
+                        <div>nym</div>
+                        <input class="quiz" data-answers="name" />
+                    </div>
+                    <div class="row">
+                        <div>arch</div>
+                        <input class="quiz" data-answers="chief first" />
+                    </div>
+                    <div class="row">
+                        <div>geo</div>
+                        <input class="quiz" data-answers="earth" />
+                    </div>
+                    <h3 class="week-label">Week 7</h3>
+                    <div class="row">
+                        <div>Chron</div>
+                        <input class="quiz" data-answers="time" />
+                    </div>
+                    <div class="row">
+                        <div>Circum</div>
+                        <input class="quiz" data-answers="around" />
+                    </div>
+                    <div class="row">
+                        <div>Fore</div>
+                        <input class="quiz" data-answers="before" />
+                    </div>
+                    <div class="row">
+                        <div>Pan</div>
+                        <input class="quiz" data-answers="all" />
+                    </div>
+                    <div class="row">
+                        <div>Retro</div>
+                        <input class="quiz" data-answers="backward" />
+                    </div>
+                    <h3 class="week-label">Week 8</h3>
+                    <div class="row">
+                        <div>Mut</div>
+                        <input class="quiz" data-answers="change" />
+                    </div>
+                    <div class="row">
+                        <div>Celer</div>
+                        <input class="quiz" data-answers="swift" />
+                    </div>
+                    <div class="row">
+                        <div>Voc, Vok</div>
+                        <input class="quiz" data-answers="call" />
+                    </div>
+                    <div class="row">
+                        <div>Quad</div>
+                        <input class="quiz" data-answers="four" />
+                    </div>
+                    <div class="row">
+                        <div>Medi</div>
+                        <input class="quiz" data-answers="middle" />
+                    </div>
+                    <h3 class="week-label">Week 9</h3>
+                    <div class="row">
+                        <div>Cide, Cise</div>
+                        <input class="quiz" data-answers="cut down kill" />
+                    </div>
+                    <div class="row">
+                        <div>Omni</div>
+                        <input class="quiz" data-answers="all every" />
+                    </div>
+                    <div class="row">
+                        <div>Pod, Pedi Vok</div>
+                        <input class="quiz" data-answers="foot" />
+                    </div>
+                    <div class="row">
+                        <div>Curr,</div>
+                        <input class="quiz" data-answers="run" />
+                    </div>
+                    <div class="row">
+                        <div>Ver</div>
+                        <input class="quiz" data-answers="true" />
+                    </div>
+                    <h3 class="week-label">Week 10</h3>
+                    <div class="row">
+                        <div>se</div>
+                        <input class="quiz" data-answers="apart away" />
+                    </div>
+                    <div class="row">
+                        <div>cata</div>
+                        <input class="quiz" data-answers="down" />
+                    </div>
+                    <div class="row">
+                        <div>miss, mit</div>
+                        <input class="quiz" data-answers="send" />
+                    </div>
+                    <div class="row">
+                        <div>sed, sess,sid</div>
+                        <input class="quiz" data-answers="sit" />
+                    </div>
+                    <div class="row">
+                        <div>il, ir, ig, im, in</div>
+                        <input class="quiz" data-answers="not" />
+                    </div>
+                    <h3 class="week-label">Week 11</h3>
+                    <div class="row">
+                        <div>tact, tig, ting, tang, tag</div>
+                        <input class="quiz" data-answers="touch" />
+                    </div>
+                    <div class="row">
+                        <div>men</div>
+                        <input class="quiz" data-answers="remember" />
+                    </div>
+                    <div class="row">
+                        <div>morph</div>
+                        <input class="quiz" data-answers="form" />
+                    </div>
+                    <div class="row">
+                        <div>mon</div>
+                        <input class="quiz" data-answers="to warn" />
+                    </div>
+                    <div class="row">
+                        <div>trans</div>
+                        <input class="quiz" data-answers="across" />
+                    </div>
+                    <h3 class="week-label">Week 12</h3>
+                    <div class="row">
+                        <div>hemi, demi, semi</div>
+                        <input class="quiz" data-answers="half" />
+                    </div>
+                    <div class="row">
+                        <div>co, col, com, con</div>
+                        <input class="quiz" data-answers="with together" />
+                    </div>
+                    <div class="row">
+                        <div>Port</div>
+                        <input class="quiz" data-answers="carry" />
+                    </div>
+                    <div class="row">
+                        <div>pos, pon, pound</div>
+                        <input class="quiz" data-answers="put place" />
+                    </div>
+                    <div class="row">
+                        <div>gen</div>
+                        <input class="quiz" data-answers="birth race" />
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- II. Matching -->
+        <div class="card">
+            <div class="banner">Ip2. Example Words</div>
+            <div class="content">
+                <p class="hint">
+                    Press Enter in a box to check answer. Delete to try again.
+                </p>
+                <div class="grid-2">
+                    <h3 class="week-label">Week 1</h3>
+                    <div class="row">
+                        <div>ant, anti</div>
+                        <input class="quiz" data-answers="antithesis" />
+                    </div>
+                    <div class="row">
+                        <div>hyper</div>
+                        <input class="quiz" data-answers="hyperbole" />
+                    </div>
+                    <div class="row">
+                        <div>hypo</div>
+                        <input class="quiz" data-answers="hypochondria" />
+                    </div>
+                    <div class="row">
+                        <div>loqu, loc</div>
+                        <input class="quiz" data-answers="loquacious" />
+                    </div>
+                    <div class="row">
+                        <div>mag, magn</div>
+                        <input class="quiz" data-answers="magnanimous" />
+                    </div>
+                    <h3 class="week-label">Week 2</h3>
+                    <div class="row">
+                        <div>grav</div>
+                        <input class="quiz" data-answers="grave" />
+                    </div>
+                    <div class="row">
+                        <div>man</div>
+                        <input class="quiz" data-answers="emancipate" />
+                    </div>
+                    <div class="row">
+                        <div>neo</div>
+                        <input class="quiz" data-answers="neophyte" />
+                    </div>
+                    <div class="row">
+                        <div>phil</div>
+                        <input class="quiz" data-answers="bibliophile" />
+                    </div>
+                    <div class="row">
+                        <div>sub</div>
+                        <input class="quiz" data-answers="subjugate" />
+                    </div>
+                    <h3 class="week-label">Week 3</h3>
+                    <div class="row">
+                        <div>culp</div>
+                        <input class="quiz" data-answers="culpable" />
+                    </div>
+                    <div class="row">
+                        <div>fus</div>
+                        <input class="quiz" data-answers="effusive" />
+                    </div>
+                    <div class="row">
+                        <div>luc, lum</div>
+                        <input class="quiz" data-answers="lucid" />
+                    </div>
+                    <div class="row">
+                        <div>mor, mort</div>
+                        <input class="quiz" data-answers="morbid" />
+                    </div>
+                    <div class="row">
+                        <div>nat, nasc</div>
+                        <input class="quiz" data-answers="innate" />
+                    </div>
+                    <h3 class="week-label">Week 4</h3>
+                    <div class="row">
+                        <div>astr, aster</div>
+                        <input class="quiz" data-answers="asterisk" />
+                    </div>
+                    <div class="row">
+                        <div>ab</div>
+                        <input class="quiz" data-answers="absolve" />
+                    </div>
+                    <div class="row">
+                        <div>bene, bon</div>
+                        <input class="quiz" data-answers="benefactor" />
+                    </div>
+                    <div class="row">
+                        <div>mal</div>
+                        <input class="quiz" data-answers="malevolent" />
+                    </div>
+                    <div class="row">
+                        <div>cor, cardi</div>
+                        <input class="quiz" data-answers="cordial" />
+                    </div>
+                    <h3 class="week-label">Week 5</h3>
+                    <div class="row">
+                        <div>cogn, gno</div>
+                        <input class="quiz" data-answers="incognito" />
+                    </div>
+                    <div class="row">
+                        <div>contra, contro</div>
+                        <input class="quiz" data-answers="incontrovertible" />
+                    </div>
+                    <div class="row">
+                        <div>ambi, amphi</div>
+                        <input class="quiz" data-answers="ambivalent" />
+                    </div>
+                    <div class="row">
+                        <div>duc, duct</div>
+                        <input class="quiz" data-answers="induce" />
+                    </div>
+                    <div class="row">
+                        <div>ced, cess</div>
+                        <input class="quiz" data-answers="incessant" />
+                    </div>
+                    <h3 class="week-label">Week 6</h3>
+                    <div class="row">
+                        <div>uni</div>
+                        <input class="quiz" data-answers="unilateral" />
+                    </div>
+                    <div class="row">
+                        <div>dox</div>
+                        <input class="quiz" data-answers="paradox" />
+                    </div>
+                    <div class="row">
+                        <div>nym</div>
+                        <input class="quiz" data-answers="pseudonym" />
+                    </div>
+                    <div class="row">
+                        <div>arch</div>
+                        <input class="quiz" data-answers="matriarch" />
+                    </div>
+                    <div class="row">
+                        <div>geo</div>
+                        <input class="quiz" data-answers="geothermal" />
+                    </div>
+                    <h3 class="week-label">Week 7</h3>
+                    <div class="row">
+                        <div>Chron</div>
+                        <input class="quiz" data-answers="anachronism" />
+                    </div>
+                    <div class="row">
+                        <div>Circum</div>
+                        <input class="quiz" data-answers="circumlocution" />
+                    </div>
+                    <div class="row">
+                        <div>Fore</div>
+                        <input class="quiz" data-answers="foreboding" />
+                    </div>
+                    <div class="row">
+                        <div>Pan</div>
+                        <input class="quiz" data-answers="panacea" />
+                    </div>
+                    <div class="row">
+                        <div>Retro</div>
+                        <input class="quiz" data-answers="retrospective" />
+                    </div>
+                    <h3 class="week-label">Week 8</h3>
+                    <div class="row">
+                        <div>Mut</div>
+                        <input class="quiz" data-answers="immutable" />
+                    </div>
+                    <div class="row">
+                        <div>Celer</div>
+                        <input class="quiz" data-answers="celerity" />
+                    </div>
+                    <div class="row">
+                        <div>Voc, Vok</div>
+                        <input class="quiz" data-answers="evocative" />
+                    </div>
+                    <div class="row">
+                        <div>Quad</div>
+                        <input class="quiz" data-answers="quadruple" />
+                    </div>
+                    <div class="row">
+                        <div>Medi</div>
+                        <input class="quiz" data-answers="mediate" />
+                    </div>
+                    <h3 class="week-label">Week 9</h3>
+                    <div class="row">
+                        <div>cide, cide</div>
+                        <input class="quiz" data-answers="genocide" />
+                    </div>
+                    <div class="row">
+                        <div>omni</div>
+                        <input class="quiz" data-answers="omnivorous" />
+                    </div>
+                    <div class="row">
+                        <div>pod, pedi</div>
+                        <input class="quiz" data-answers="impediment" />
+                    </div>
+                    <div class="row">
+                        <div>curr, curs</div>
+                        <input class="quiz" data-answers="concurrent" />
+                    </div>
+                    <div class="row">
+                        <div>ver</div>
+                        <input class="quiz" data-answers="veracity" />
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- II. Matching -->
+        <div class="card">
+            <div class="banner">II. Matching — Type the Letter (A–E)</div>
+            <div class="content">
+                <p class="hint">
+                    Write the letter next to each word, then press Enter to check.
+                </p>
+                <div>
+                    <div>
+                        1.
+                        <input class="letter" maxlength="1" data-answers="e" /> Chronicle
+                    </div>
+                    <div>
+                        2.
+                        <input class="letter" maxlength="1" data-answers="d" /> Circumnavigate
+                    </div>
+                    <div>
+                        3.
+                        <input class="letter" maxlength="1" data-answers="c" /> Foretell
+                    </div>
+                    <div>
+                        4.
+                        <input class="letter" maxlength="1" data-answers="a" /> Pandemic
+                    </div>
+                    <div>
+                        5.
+                        <input class="letter" maxlength="1" data-answers="b" /> Retrograde
+                    </div>
+                    <div>
+                        6. <input class="letter" maxlength="1" data-answers="e" />
+                    </div>
+                    <div>
+                        7. <input class="letter" maxlength="1" data-answers="d" />
+                    </div>
+                    <div>
+                        8. <input class="letter" maxlength="1" data-answers="c" />
+                    </div>
+                    <div>
+                        9. <input class="letter" maxlength="1" data-answers="a" />
+                    </div>
+                    <div>
+                        10. <input class="letter" maxlength="1" data-answers="b" />
+                    </div>
+                </div>
+                <p class="hint">
+                    <strong>A.</strong> Affecting or including everyone &nbsp;
+                    <strong>B.</strong> Going back &nbsp; <strong>C.</strong> Prediction before event &nbsp; <strong>D.</strong> Circular path &nbsp;
+                    <strong>E.</strong> Arrange events in time
+                </p>
+            </div>
+        </div>
+
+        <!-- III. Sentence Practice -->
+        <div class="card">
+            <div class="banner">III. Sentence Practice</div>
+            <div class="content">
+                <p class="hint">
+                    Type each sentence exactly as shown and press Enter to check.
+                </p>
+                <textarea class="sentence" data-answer="There should be no doubts about the veracity of the suspect's statement. He always tells the truth." placeholder="Sentence 1 (veracity)"></textarea>
+                <textarea class="sentence" data-answer="Theropods were omnivorous dinosaurs, they ate plants and other animals and insects" placeholder="Sentence 2 (omnivorous)"></textarea>
+                <textarea class="sentence" data-answer="His speech impediment made it difficult to understand what he was saying" placeholder="Sentence 3 (impediment)"></textarea>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Apply saved theme (colors) from localStorage if present
+        (function() {
+            try {
+                const raw = localStorage.getItem("vocab.theme");
+                if (!raw) return;
+                const theme = JSON.parse(raw);
+                const root = document.documentElement;
+                Object.keys(theme).forEach((k) =>
+                    root.style.setProperty(k, theme[k]),
+                );
+            } catch (e) {
+                console.warn("Failed to apply saved theme", e);
+            }
+        })();
+
+        function norm(s) {
+            return (s || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+        }
+
+        function check(el, answers) {
+            const val = norm(el.value);
+            if (!val) {
+                el.classList.remove("ok", "bad");
+                return;
+            }
+            const correct = answers.includes(val);
+            el.classList.toggle("ok", correct);
+            el.classList.toggle("bad", !correct);
+        }
+        document.querySelectorAll("input.quiz,input.letter").forEach((el) => {
+            el.addEventListener("keydown", (e) => {
+                if (e.key === "Enter") {
+                    e.preventDefault();
+                    check(el, (el.dataset.answers || "").split(",").map(norm));
+                }
+            });
+            el.addEventListener("input", () => {
+                if (!el.value) el.classList.remove("ok", "bad");
+            });
+        });
+        document.querySelectorAll("textarea.sentence").forEach((el) => {
+            el.addEventListener("keydown", (e) => {
+                if (e.key === "Enter") {
+                    e.preventDefault();
+                    check(el, [norm(el.dataset.answer)]);
+                }
+            });
+            el.addEventListener("input", () => {
+                if (!el.value) el.classList.remove("ok", "bad");
+            });
+        });
+    </script>
+</body>
+
+</html>
