@@ -1,302 +1,405 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Jeffrey Code</title>
 
-    <!--Google Fonts-->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-        href="https://fonts.googleapis.com/css2?family=Chelsea+Market&family=DynaPuff:wght@400..700&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
-        rel="stylesheet">
+      href="https://fonts.googleapis.com/css2?family=Chelsea+Market&family=DynaPuff:wght@400..700&display=swap"
+      rel="stylesheet"
+    />
 
-    <link rel="stylesheet" href="../style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" />
-</head>
+    <link rel="stylesheet" href="../style.css" />
+    <script src="../vine.js" defer></script>
+  </head>
 
-<body>
-    <!--nav bar-->
+  <body>
     <div class="navbar">
-        <h1>Jeffrey</h1>
+      <h1>Jeffrey</h1>
 
-        <input type="checkbox" id="menucheck">
-        <label for="menucheck" class="menubutton">
-            <span class="bars">☰</span>
-            <span class="x">✕</span>
-        </label>
-        <div class="menu">
-            <ul class="menulist">
-                <li class="menulink"><a class="a" href="../index.html">Home</a></li>
-                <li class="menulink"><a class="a" href="../future/index.html">Future</a></li>
-                <li class="menulink"><a class="a" href="../code/index.html">Code Projects</a></li>
-                <li class="menulink"><a class="a" href="../life/index.html">Life Story</a></li>
-            </ul>
-        </div>
+      <input type="checkbox" id="menucheck" />
+      <label for="menucheck" class="menubutton">
+        <span class="bars">☰</span>
+        <span class="x">✕</span>
+      </label>
+      <div class="menu">
+        <ul class="menulist">
+          <li class="menulink"><a href="../index.html">Home</a></li>
+          <li class="menulink"><a href="../future/index.html">Future</a></li>
+          <li class="menulink"><a href="index.html">Code Projects</a></li>
+          <li class="menulink"><a href="../life/index.html">Life Story</a></li>
+        </ul>
+      </div>
     </div>
 
-
     <div class="introbox">
-        <p>Coder, Builder, Coast to Coast, What Else?</p>
-        <h1>Welcome, This Page has All of My Notable Coding Projects</h1>
-        <p>Unfortunatly, the codakid projects I no longer have access to because I have moved through so many computers
-            since then so I will include photos and showcase what I learned back then.
-        </p>
-        <p>For my more recent projects I will do my best to showcase them well and include explainations on them.</p>
-        <div class="buttonrow">
-            <a class="button1" href="../life/index.html">See how I got here</a>
-            <a class="button1 button2" href="../future/index.html">What comes next</a>
-        </div>
+      <p>Coder, Builder, Coast to Coast, What Else?</p>
+      <h1>Welcome, This Page has All of My Notable Coding Projects</h1>
+      <p>
+        Unfortunately, the CodaKid projects I no longer have access to because I
+        have moved through so many computers since then so I will include photos
+        and showcase what I learned back then.
+      </p>
+      <p>
+        For my more recent projects I will do my best to showcase them well and
+        include explanations on them.
+      </p>
+      <div class="buttonrow">
+        <a class="button1" href="../life/index.html">See how I got here</a>
+        <a class="button1 button2" href="../future/index.html"
+          >What comes next</a
+        >
+      </div>
     </div>
 
     <div class="section">
-        <div class="cardrow">
-            <a class="card" href="#past">
-                <p class="badge">from fish to AI</p>
-                <h3>The Code</h3>
-                <p>Every project, from my first game to Super Mario AI 1.7.</p>
-            </a>
-            <a class="card" href="#writing">
-                <p class="badge">What you'll see</p>
-                <h3>The writing</h3>
-                <p>Under each pictue I will include a explanation on how I made it
-                </p>
-            </a>
-            <a class="card" href="#future-ideas">
-                <p class="badge">What Else</p>
-                <h3>Future Projects</h3>
-                <p>Some Ideas brewing on what I want to make in the future</p>
-            </a>
-        </div>
+      <div class="cardrow">
+        <a class="card" href="#past">
+          <p class="badge">from fish to AI</p>
+          <h3>The Code</h3>
+          <p>Every project, from my first game to Super Mario AI 1.7.</p>
+        </a>
+        <a class="card" href="#writing">
+          <p class="badge">What you'll see</p>
+          <h3>The writing</h3>
+          <p>
+            Under each picture I will include an explanation on how I made it
+          </p>
+        </a>
+        <a class="card" href="#future-ideas">
+          <p class="badge">What Else</p>
+          <h3>Future Projects</h3>
+          <p>Some Ideas brewing on what I want to make in the future</p>
+        </a>
+      </div>
     </div>
 
     <div class="section" id="past">
-        <h2>Past Projects</h2>
-        <p class="subtitle">Codakid, the start of it all</p>
+      <h2>Past Projects</h2>
+      <p class="subtitle">CodaKid, the start of it all</p>
 
-        <div class="timeline">
+      <div class="timeline">
+        <a
+          class="projectstep left vinestep"
+          href="https://codakid.com/course-catalog/self-study/game-programming-with-python-fish-eat-fish/"
+        >
+          <div class="playcard">
+            <div class="playhead">
+              <div class="number">1</div>
+              <div>
+                <h3>Fish Eat Fish</h3>
+                <p class="badge">First game</p>
+              </div>
+            </div>
+            <div class="screen">
+              <div class="screenbar">
+                <span></span><span></span><span></span>
+              </div>
+              <img src="../other/fish.jpg" alt="Screenshot of Fish Eat Fish" />
+            </div>
+            <p>
+              This is Fish Eat Fish, a python game where you eat fish to grow
+              bigger. This game taught me mainly how to loop code over and over
+              and it's the first time I got excited about code
+            </p>
+          </div>
+        </a>
 
-            <a class="projectstep left"
-                href="https://www.google.com/goto?url=CAESZAHEIkXXYz6CAy2KrM-uoHYKkLmUIVjcxfpya-Da8NrV8EWw2xJ_M8YABoehWrOhdKzbFs3ZHgHHl2mOeGZ5tbLJTlOSI-fb5F13Wi4OKOGtyF3lg_8-79fPoNtJ5Z96Nub2y1U">
-                <div class="playcard">
-                    <div class="playhead">
-                        <div class="number">1</div>
-                        <div>
-                            <h3>Fish Eat Fish</h3>
-                            <p class="badge">First game</p>
-                        </div>
-                    </div>
-                    <div class="screen">
-                        <div class="screenbar"><span></span><span></span><span></span></div>
-                        <img src="../other/fish.jpg" alt="Homepage of this site">
-                    </div>
-                    <p>This is Fish Eat FIsh, a python game where you eat fish to grow bigger. This game taught me
-                        mainly how to loop code over and over and it's the first time I got exited about code</p>
-                </div>
-            </a>
-
-            <a class="projectstep right"
-                href="https://codakid.com/course-catalog/self-study/game-programming-with-python-catch-the-coin/">
-                <div class="playcard">
-                    <div class="playhead">
-                        <div class="number">2</div>
-                        <div>
-                            <h3>Catch The Coin</h3>
-                            <p class="badge">Second game</p>
-                        </div>
-                    </div>
-                    <div class="screen">
-                        <div class="screenbar"><span></span><span></span><span></span></div>
-                        <img src="../other/fish.jpg" alt="Homepage of this site">
-                    </div>
-                    <p>Another codakid game where your a gnome collecting gold while a evil gnome is trying to chase
-                        you. This taught me about making enimies and more advanced things like making a timer.</p>
-                </div>
-            </a>
-        </div>
+        <a
+          class="projectstep right vinestep"
+          href="https://codakid.com/course-catalog/self-study/game-programming-with-python-catch-the-coin/"
+        >
+          <div class="playcard">
+            <div class="playhead">
+              <div class="number">2</div>
+              <div>
+                <h3>Catch The Coin</h3>
+                <p class="badge">Second game</p>
+              </div>
+            </div>
+            <div class="screen">
+              <div class="screenbar">
+                <span></span><span></span><span></span>
+              </div>
+              <img
+                src="../other/CTC.png"
+                alt="Screenshot of Catch The Coin from a CodaKid video"
+              />
+            </div>
+            <p>
+              Another CodaKid game where you're a leprechaun collecting gold
+              while an evil leprechaun is trying to chase you. This taught me
+              about making enemies and more advanced things like making a timer.
+            </p>
+          </div>
+        </a>
+      </div>
     </div>
 
     <div class="section">
-        <h2>Scrimba Projects</h2>
-        <p class="subtitle">First Javascript lessons I took. Go ahead and try them out!</p>
+      <h2>Scrimba Projects</h2>
+      <p class="subtitle">
+        First Javascript lessons I took. Go ahead and try them out!
+      </p>
 
-        <div class="timeline">
+      <div class="timeline">
+        <a
+          class="projectstep left vinestep"
+          href="https://scrimba.com/learn-javascript-c0v"
+        >
+          <div class="playcard">
+            <div class="playhead">
+              <div class="number">3</div>
+              <div>
+                <h3>Counter-Scrimba</h3>
+                <p class="badge">First Javascript code</p>
+              </div>
+            </div>
+            <div class="screen">
+              <div class="screenbar">
+                <span></span><span></span><span></span>
+              </div>
+              <iframe
+                src="counter/index.html"
+                title="Counter project"
+                loading="lazy"
+              ></iframe>
+            </div>
+            <p>
+              Counter was my first lesson in Scrimba and taught me the
+              fundamentals of Javascript. Mainly changing variables and the DOM
+            </p>
+          </div>
+        </a>
 
-            <a class="projectstep left" href="https://scrimba.com/learn-javascript-c0v">
-                <div class="playcard">
-                    <div class="playhead">
-                        <div class="number">3</div>
-                        <div>
-                            <h3>Counter-Scrimba</h3>
-                            <p class="badge">First Javascript code</p>
-                        </div>
-                    </div>
-                    <div class="screen">
-                        <div class="screenbar"><span></span><span></span><span></span></div>
-                        <iframe src="counter/index.html" title="Counter project"></iframe>
-                    </div>
-                    <p>Counter was my first lesson in Scrimba and taught me the fundamentals of Javascript. Mainly
-                        changing variables and the DOM</p>
-                </div>
-            </a>
-
-            <a class="projectstep right" href="https://scrimba.com/learn-javascript-c0v">
-                <div class="playcard">
-                    <div class="playhead">
-                        <div class="number">4</div>
-                        <div>
-                            <h3>BlackJack-Scrimba</h3>
-                            <p class="badge">More in depth Javascript</p>
-                        </div>
-                    </div>
-                    <div class="screen">
-                        <div class="screenbar"><span></span><span></span><span></span></div>
-                        <iframe src="blackjack/index.html" title="BlackJack project" loading="lazy"></iframe>
-                    </div>
-                    <p>More In depth Javascript. I learned about loops, arrays, and different types of math functions.
-                        This is when I got really exited about Javascript and its capabilitys.</p>
-                </div>
-            </a>
-
-        </div>
+        <a
+          class="projectstep right vinestep"
+          href="https://scrimba.com/learn-javascript-c0v"
+        >
+          <div class="playcard">
+            <div class="playhead">
+              <div class="number">4</div>
+              <div>
+                <h3>BlackJack-Scrimba</h3>
+                <p class="badge">More in depth Javascript</p>
+              </div>
+            </div>
+            <div class="screen">
+              <div class="screenbar">
+                <span></span><span></span><span></span>
+              </div>
+              <iframe
+                src="blackjack/index.html"
+                title="BlackJack project"
+                loading="lazy"
+              ></iframe>
+            </div>
+            <p>
+              More In depth Javascript. I learned about loops, arrays, and
+              different types of math functions. This is when I got really
+              excited about Javascript and its capabilities.
+            </p>
+          </div>
+        </a>
+      </div>
     </div>
 
     <div class="section" id="vibecoding">
-        <h2>Vibecoding Projects</h2>
-        <p class="subtitle">The projects I made to help</p>
+      <h2>Vibecoding Projects</h2>
+      <p class="subtitle">The projects I made to help</p>
 
-        <div class="timeline">
-
-            <a class="projectstep left" href="https://github.com/jdiblio/VocaBB-Final-Edition">
-                <div class="playcard">
-                    <div class="playhead">
-                        <div class="number">5</div>
-                        <div>
-                            <h3>VocaBB & GrammeRR</h3>
-                            <p class="badge">First site to help others</p>
-                        </div>
-                    </div>
-                    <div class="screen">
-                        <div class="screenbar"><span></span><span></span><span></span></div>
-                        <iframe src="VocaBB/index.html" title="VocaBB project" loading="lazy"></iframe>
-                    </div>
-                    <p>THIS IS JUST VOCABB, YOU CAN SEE GRAMERR SECTION BY CLICKING THIS CARD. This site my peers and I
-                        in 8th grade primarly used to study our vocab and grammer for our
-                        english class. The
-                        name VocaBB comes from me mispelling the name of the github repository and it stuck with me.</p>
-                    <p>
-                        Then later in the year nearing the grammer test, I added a grammer sections called GrammeRR
-                        which
-                        had all our grammer matierals in it.</p>
-                </div>
-            </a>
-
-            <div class="projectstep right" id="writing">
-                <div class="playcard">
-                    <div class="playhead">
-                        <div class="number">6</div>
-                        <div>
-                            <h3>Super Mario AI 1.7-Not Public Yet</h3>
-                            <p class="badge">Training a AI to beat Super Mario Bros</p>
-                        </div>
-                    </div>
-                    <p>In Febuary of 2026, my dad had been working at Anthropic for about a month and sharing all these
-                        cool things AI could do. I had seen people online creating cool stuff with Ai, specifically
-                        making a AI to beat Trackmania using reinforcment learning.</p>
-                    <p>I wanted a piece of the action so I went up to claude and asked how you make a AI to beat Super
-                        Mario Bros. I thought I had to write everything so It told me what and how and I typed it in. My
-                        dad caught me doiung this and told me it could write it and walk me through it.</p>
-                    <p>We got it all set up with the AI seeing the game, some enimies(forshadowing), and able to move
-                        around. We added the reward system and boom I started training.</p>
-                    <p>It didint get far. The AI saves checkpoints of progress for me to watch later but it didint
-                        delete old ones so my computer ran our of memoery 40,000 steps in.</p>
-                    <p>We fixed it and I had to tweak the reward sytem a lot to make it just right. A lot of times the
-                        AI couldn't see everything so we had to change values and enimies. One time it got stuck jumping
-                        in place because that gave it the mopst rewards.</p>
-                    <p>I got really frustrated around June 2026 and gave up over the summer. But, around September when
-                        we moved to california, I found the old files and tried again. It still took a bit to fix things
-                        but by November, it got all the way to 4-4! Halfway through! Now its still running and hopefully
-                        can beat the game soon.</p>
-                </div>
+      <div class="timeline">
+        <a
+          class="projectstep left vinestep"
+          href="https://github.com/jdiblio/VocaBB-Final-Edition"
+        >
+          <div class="playcard">
+            <div class="playhead">
+              <div class="number">5</div>
+              <div>
+                <h3>VocaBB & GrammeRR</h3>
+                <p class="badge">First site to help others</p>
+              </div>
             </div>
+            <div class="screen">
+              <div class="screenbar">
+                <span></span><span></span><span></span>
+              </div>
+              <iframe
+                src="VocaBB/index.html"
+                title="VocaBB project"
+                loading="lazy"
+              ></iframe>
+            </div>
+            <p>
+              THIS IS JUST VOCABB, YOU CAN SEE THE GRAMMERR SECTION BY CLICKING
+              THIS CARD. This site my peers and I in 8th grade primarily used to
+              study our vocab and grammar for our English class. The name VocaBB
+              comes from me misspelling the name of the GitHub repository and it
+              stuck with me.
+            </p>
+            <p>
+              Then later in the year nearing the grammar test, I added a grammar
+              section called GrammeRR which had all our grammar materials in it.
+            </p>
+          </div>
+        </a>
+
+        <div class="projectstep right vinestep" id="writing">
+          <div class="playcard">
+            <div class="playhead">
+              <div class="number">6</div>
+              <div>
+                <h3>Super Mario AI 1.7-Not Public Yet</h3>
+                <p class="badge">Training an AI to beat Super Mario Bros</p>
+              </div>
+            </div>
+            <p>
+              In February of 2026, my dad had been working at Anthropic for
+              about a month and sharing all these cool things AI could do. I had
+              seen people online creating cool stuff with AI, specifically
+              making an AI to beat Trackmania using reinforcement learning.
+            </p>
+            <p>
+              I wanted a piece of the action so I went up to Claude and asked
+              how you make an AI to beat Super Mario Bros. I thought I had to
+              write everything so it told me what and how and I typed it in. My
+              dad caught me doing this and told me it could write it and walk me
+              through it.
+            </p>
+            <p>
+              We got it all set up with the AI seeing the game, some enemies
+              (foreshadowing), and able to move around. We added the reward
+              system and boom I started training.
+            </p>
+            <p>
+              It didn't get far. The AI saves checkpoints of progress for me to
+              watch later but it didn't delete old ones so my computer ran out
+              of memory 40,000 steps in.
+            </p>
+            <p>
+              We fixed it and I had to tweak the reward system a lot to make it
+              just right. A lot of times the AI couldn't see everything so we
+              had to change values and enemies. One time it got stuck jumping in
+              place because that gave it the most rewards.
+            </p>
+            <p>
+              I got really frustrated around June 2026 and gave up over the
+              summer. But around September, after we moved to California, I
+              found the old files and tried again. It still took a bit to fix
+              things but by November, it got all the way to 4-4! Halfway
+              through! Now it's still running and hopefully can beat the game
+              soon.
+            </p>
+          </div>
         </div>
+      </div>
     </div>
 
     <div class="section" id="cs-class">
-        <h2>Highschool CS class</h2>
-        <p class="subtitle">Most recent and Most proud</p>
+      <h2>High School CS Class</h2>
+      <p class="subtitle">Most recent and Most proud</p>
 
-        <div class="timeline">
-
-
-            <a class="projectstep left" href="https://editor.p5js.org/jeffrey.moore30/sketches/6kvs0VDOP">
-                <div class="playcard">
-                    <div class="playhead">
-                        <div class="number">7</div>
-                        <div>
-                            <h3>Gnome Maze</h3>
-                            <p class="badge">No more scrimba</p>
-                        </div>
-                    </div>
-                    <div class="screen">
-                        <div class="screenbar"><span></span><span></span><span></span></div>
-                        <iframe src="gnome%20maze/index.html" title="Gnome Maze project" loading="lazy"></iframe>
-                    </div>
-                    <p>First solo Javascript project. In this, I learned a lot more about lists and functions and how
-                        developers use them. I based this off one of the firsst Codakid games I made so It's funny that
-                        it came full circle.</p>
-                </div>
-            </a>
-
-            <div class="projectstep right">
-                <div class="playcard">
-                    <div class="playhead">
-                        <div class="number">4</div>
-                        <div>
-                            <h3>This website!!!</h3>
-                            <p class="badge">The Big Showcase</p>
-                        </div>
-                    </div>
-                    <div class="screen">
-                        <div class="screenbar"><span></span><span></span><span></span></div>
-                        <img src="../other/homepage.png" alt="Homepage of this site">
-                    </div>
-                    <p>This website is a big step in my developer journey to showcase what I've done so far. I hope so
-                        far you have enjoyed reading theough this.</p>
-                </div>
+      <div class="timeline">
+        <a
+          class="projectstep left vinestep"
+          href="https://editor.p5js.org/jeffrey.moore30/sketches/6kvs0VDOP"
+        >
+          <div class="playcard">
+            <div class="playhead">
+              <div class="number">7</div>
+              <div>
+                <h3>Gnome Maze</h3>
+                <p class="badge">No more scrimba</p>
+              </div>
             </div>
-        </div>
+            <div class="screen">
+              <div class="screenbar">
+                <span></span><span></span><span></span>
+              </div>
+              <iframe
+                src="gnome-maze/index.html"
+                title="Gnome Maze project"
+                loading="lazy"
+              ></iframe>
+            </div>
+            <p>
+              First solo Javascript project. In this, I learned a lot more about
+              lists and functions and how developers use them. I based this off
+              one of the first CodaKid games I made so it's funny that it came
+              full circle.
+            </p>
+          </div>
+        </a>
+
+        <a
+          class="projectstep right vinestep"
+          href="https://github.com/jdiblio-school/jdiblio-school.github.io"
+        >
+          <div class="playcard">
+            <div class="playhead">
+              <div class="number">8</div>
+              <div>
+                <h3>This website!!!</h3>
+                <p class="badge">The Big Showcase</p>
+              </div>
+            </div>
+            <div class="screen">
+              <div class="screenbar">
+                <span></span><span></span><span></span>
+              </div>
+              <img src="../other/homepage.png" alt="Homepage of this site" />
+            </div>
+            <p>
+              This website is a big step in my developer journey to showcase
+              what I've done so far. I hope so far you have enjoyed reading
+              through this.
+            </p>
+          </div>
+        </a>
+      </div>
     </div>
 
-
     <div class="section" id="future-ideas">
-        <h2>Future Ideas</h2>
+      <h2>Future Ideas</h2>
 
-        <div class="stats">
-            <div class="statbox">
-                <h3>Learn to Make a App</h3>
-            </div>
-            <div class="statbox">
-                <h3>Create a 2d Full Platformer Game</h3>
-            </div>
-            <div class="statbox">
-                <h3>Create a system to control almost all my electronics</h3>
-            </div>
+      <div class="stats">
+        <div class="statbox">
+          <h3>Learn to Make an App</h3>~
         </div>
+        <div class="statbox">
+          <h3>Create a 2D Full Platformer Game</h3>
+        </div>
+        <div class="statbox">
+          <h3>Create a system to control almost all my electronics</h3>
+        </div>
+      </div>
     </div>
 
     <div class="footer">
-        <p>copyright 2026 Jeffrey</p>
-        <div>
-            <a href="../index.html">Home</a>
-            <a href="../code/index.html">Code</a>
-            <a href="../life/index.html">Life Story</a>
-            <a href="../future/index.html">Future Board</a>
-        </div>
+      <p>
+        copyright 2026 Jeffrey<br /><small
+          >Credits: Background image AI-generated by an unknown Stablecog user,
+          from the Stablecog gallery (stablecog.com), used under Stablecog's
+          Terms of Service for personal, non-commercial use. Fish Eat Fish and
+          Catch The Coin images © CodaKid, all rights reserved, from
+          codakid.com, used for a non-commercial school project. Counter and
+          Blackjack code © Scrimba, all rights reserved, from Scrimba's Learn
+          JavaScript course by Per Borgen (scrimba.com), typed while following
+          the lessons. Gnome Maze timer based on a p5.js example by xinxin
+          (editor.p5js.org). Fonts: DynaPuff and Chelsea Market from Google
+          Fonts, SIL Open Font License.</small
+        >
+      </p>
+      <div>
+        <a href="../index.html">Home</a>
+        <a href="index.html">Code</a>
+        <a href="../life/index.html">Life Story</a>
+        <a href="../future/index.html">Future Board</a>
+      </div>
     </div>
-
-</body>
-
+  </body>
 </html>

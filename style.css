@@ -10,6 +10,17 @@
   }
 }
 
+@keyframes slide-in {
+  from {
+    transform: translateY(-100%);
+    opacity: 0.25;
+  }
+
+  to {
+    transform: translateY(0%);
+    opacity: 1;
+  }
+}
 
 body {
   animation: body-fade 2000ms;
@@ -21,7 +32,7 @@ body {
 h1,
 h2,
 h3 {
-  font-family: DynaPuff;
+  font-family: "DynaPuff", cursive;
   text-align: center;
   margin: 10px 0;
 }
@@ -38,7 +49,7 @@ h2 {
 }
 
 p {
-  font-family: chelsea market;
+  font-family: "Chelsea Market", cursive;
   font-size: 16px;
   line-height: 1.5;
 }
@@ -48,34 +59,8 @@ a {
   text-decoration: none;
 }
 
-#menucheck {
-  position: absolute;
-  top: 20px;
-  right: 20px;
-  z-index: 15;
-  width: 50px;
-  height: 50px;
-  margin: 0;
-  opacity: 0;
-  cursor: pointer;
-}
-
-@keyframes slide-in {
-  from {
-    transform: translateY(-100%);
-    opacity: 0.25;
-  }
-
-  to {
-    transform: translateY(0%);
-    opacity: 1;
-  }
-}
-
 .navbar {
   animation: slide-in 2800ms;
-
-
   position: sticky;
   top: 0;
   z-index: 20;
@@ -88,6 +73,55 @@ a {
   border-bottom: 4px solid #3b8c92;
 }
 
+#menucheck {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.menubutton {
+  padding-bottom: 4px;
+  position: relative;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 50px;
+  height: 50px;
+  font-family: Arial, sans-serif;
+  font-size: 26px;
+  color: #e6f4f1;
+  background-color: #12354a;
+  border: 3px solid #8fe3d6;
+  border-radius: 12px;
+  cursor: pointer;
+  user-select: none;
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+}
+
+.menubutton:hover,
+#menucheck:checked ~ .menubutton {
+  background-color: #8fe3d6;
+  color: #12354a;
+}
+
+#menucheck:focus-visible ~ .menubutton {
+  outline: 3px solid #e6f4f1;
+  outline-offset: 3px;
+}
+
+.x,
+#menucheck:checked ~ .menubutton .bars {
+  display: none;
+}
+
+#menucheck:checked ~ .menubutton .x {
+  display: inline;
+}
+
 .menu {
   position: fixed;
   inset: 0;
@@ -95,67 +129,58 @@ a {
   display: flex;
   justify-content: center;
   align-items: center;
-  background: linear-gradient(-135deg, #0a1f2e, #1f5f6b);
-  clip-path: circle(25px at calc(100% - 45px) 45px);
-  transition: 0.3s;
+  background-color: rgba(10, 31, 46, 0.6);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.3s,
+    visibility 0.3s;
 }
 
-#menucheck:checked~.menu {
-  clip-path: circle(75%);
+#menucheck:checked ~ .menu {
+  opacity: 1;
+  visibility: visible;
 }
 
 .menulist {
+  margin: 0;
   padding: 0;
   list-style: none;
   text-align: center;
+  transform: translateY(-15px);
+  transition: transform 0.3s;
+}
+
+#menucheck:checked ~ .menu .menulist {
+  transform: translateY(0);
 }
 
 .menulink {
-  font-family: DynaPuff;
+  font-family: "DynaPuff", cursive;
   font-size: 30px;
   line-height: 80px;
   white-space: nowrap;
 }
 
-.menulink:hover,
+.menulink a:hover,
 .footer a:hover {
   color: #8fe3d6;
 }
 
-.menubutton {
-  position: relative;
-  z-index: 10;
-  box-sizing: border-box;
-  width: 50px;
-  height: 50px;
-  line-height: 44px;
-  text-align: center;
-  font-family: Arial;
-  font-size: 28px;
-  border-radius: 50%;
-  user-select: none;
-  background: linear-gradient(-135deg, #0a1f2e, #3b8c92);
-  border: 3px solid #8fe3d6;
-}
-
-#menucheck:checked~.menubutton {
-  background: white;
-  color: #12354a;
-}
-
-.x,
-#menucheck:checked~.menubutton .bars {
-  display: none;
-}
-
-#menucheck:checked~.menubutton .x {
-  display: inline;
+@media (prefers-reduced-motion: reduce) {
+  .menu,
+  .menulist {
+    transition: none;
+  }
 }
 
 .introbox,
 .statbox,
 .card,
-.step {
+.step,
+.playcard {
   padding: 25px;
   background-color: #12354a;
   border: 4px solid #0a1f2e;
@@ -166,11 +191,22 @@ a {
 .introbox,
 .statbox,
 .card,
-.steptext {
+.steptext,
+.playcard {
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
+}
+
+.card,
+.playcard {
+  transition: transform 0.2s;
+}
+
+.card:hover,
+a .playcard:hover {
+  transform: translateY(-6px);
 }
 
 .introbox {
@@ -202,7 +238,7 @@ a {
 }
 
 .button1 {
-  font-family: DynaPuff;
+  font-family: "DynaPuff", cursive;
   font-size: 18px;
   padding: 12px 24px;
   color: #12354a;
@@ -247,12 +283,12 @@ a {
   margin: 0;
 }
 
-.cardrow {
+.stats + .timeline {
   margin-top: 30px;
 }
 
-.card:hover {
-  transform: translateY(-6px);
+.cardrow {
+  margin-top: 30px;
 }
 
 .card .badge {
@@ -273,13 +309,17 @@ a {
   width: 45%;
 }
 
+.projectstep {
+  width: 45%;
+}
+
 .number {
   flex-shrink: 0;
   width: 60px;
   height: 60px;
   line-height: 60px;
   text-align: center;
-  font-family: DynaPuff;
+  font-family: "DynaPuff", cursive;
   font-size: 28px;
   color: #12354a;
   background-color: #8fe3d6;
@@ -298,7 +338,7 @@ a {
 }
 
 .steplink {
-  font-family: DynaPuff;
+  font-family: "DynaPuff", cursive;
   color: #8fe3d6;
   border-bottom: 3px solid #8fe3d6;
 }
@@ -321,62 +361,9 @@ a {
   border-style: dashed;
 }
 
-.footer {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  gap: 20px;
-  padding: 10px 30px;
-  background-color: #12354a;
-  border-top: 4px solid #3b8c92;
-}
-
-.footer a {
-  font-family: DynaPuff;
-  margin-left: 20px;
-}
-
-@media (max-width: 600px) {
-  .step {
-    width: 80%;
-    flex-direction: column;
-    align-items: center;
-  }
-
-  .steptext,
-  .left .steptext {
-    align-items: center;
-    text-align: center;
-  }
-}
-
-.playrow {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 30px;
-}
-
 .playcard {
   box-sizing: border-box;
-  flex: 1 1 320px;
-  max-width: 520px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
   gap: 15px;
-  padding: 25px;
-  text-align: center;
-  background-color: #12354a;
-  border: 4px solid #0a1f2e;
-  border-radius: 16px;
-  box-shadow: 6px 6px 0 #0a1f2e;
-  transition: transform 0.2s;
-}
-
-.playcard:hover {
-  transform: translateY(-6px);
 }
 
 .playhead {
@@ -428,23 +415,66 @@ a {
   background-color: white;
 }
 
-.playcard .button1 {
-  margin-top: auto;
-}
-
-.playrow>a {
-  display: flex;
-  flex: 1 1 320px;
-  max-width: 520px;
-}
-
-.playrow>a>.playcard {
-  max-width: none;
-  width: 100%;
-}
-
 .screen img {
   display: block;
   width: 100%;
   height: auto;
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 10px 30px;
+  background-color: #12354a;
+  border-top: 4px solid #3b8c92;
+}
+
+.footer a {
+  font-family: "DynaPuff", cursive;
+  margin-left: 20px;
+}
+
+@media (max-width: 600px) {
+  .step {
+    width: 80%;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .projectstep {
+    width: 100%;
+  }
+
+  .steptext,
+  .left .steptext {
+    align-items: center;
+    text-align: center;
+  }
+}
+
+#vine {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: -1;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.leaf path {
+  transform: scale(0);
+  transition: transform 0.4s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+.leaf.grown path {
+  transform: scale(1);
+}
+
+@media (max-width: 600px) {
+  #vine {
+    display: none;
+  }
 }

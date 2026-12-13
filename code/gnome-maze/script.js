@@ -63,7 +63,7 @@ function draw() {
     ellipse(
       coins[i].col * tileSize + tileSize / 2,
       coins[i].row * tileSize + tileSize / 2,
-      20
+      20,
     );
   }
 
@@ -106,7 +106,7 @@ function draw() {
         y + 15,
         //coins center
         coins[i].col * tileSize + tileSize / 2,
-        coins[i].row * tileSize + tileSize / 2
+        coins[i].row * tileSize + tileSize / 2,
       ) < 25
     ) {
       //cuts the coin from the list
@@ -296,7 +296,7 @@ function makeMaze(cols, rows) {
   }
   //expected open tiles for the maze
   console.log(
-    "[makeMaze] done | open tiles = " + g.flat().filter((v) => v === 0).length
+    "[makeMaze] done | open tiles = " + g.flat().filter((v) => v === 0).length,
   );
   return g;
 }
