@@ -23,6 +23,56 @@ let leaves = [];
 let needsBuild = true;
 let seed = 1;
 
+let popped = 0;
+let cardOpen = false;
+let hotLeaf = null;
+let lastFact = null;
+
+//all the fun facts when you pop a leaf
+const allFacts = [
+  {
+    topic: "Planes",
+    text: "The Wright brothers' first flight in 1903 lasted only 12 seconds and went 120 feet. That's shorter than the wings of a Boeing 747!",
+  },
+  {
+    topic: "Planes",
+    text: "A plane's \"black box\" isn't black at all. It's bright orange so search teams can find it after a crash.",
+  },
+  {
+    topic: "Planes",
+    text: "The SR-71 Blackbird flew at 2,193 mph, about 3 times the speed of sound. It leaked fuel on the runway because its metal panels only sealed tight once they heated up in flight.",
+  },
+  {
+    topic: "Planes",
+    text: "In 1996 the Concorde flew from New York to London in 2 hours, 52 minutes and 59 seconds. Most planes today take around 7 hours.",
+  },
+  {
+    topic: "Planes",
+    text: "A Boeing 747 has about 6 million parts, and about half of them are fasteners like bolts and rivets.",
+  },
+  {
+    topic: "Computer History",
+    text: 'The first computer "bug" was a real moth! In 1947 Grace Hopper\'s team found one stuck in the Harvard Mark II computer and taped it into their logbook.',
+  },
+  {
+    topic: "Computer History",
+    text: "ENIAC, one of the first electronic computers, was finished in 1945. It weighed about 30 tons, used almost 18,000 vacuum tubes and filled a whole room.",
+  },
+  {
+    topic: "Computer History",
+    text: "The computer that landed Apollo 11 on the Moon in 1969 had about 4 KB of memory. A phone today has millions of times more.",
+  },
+  {
+    topic: "Computer History",
+    text: "The first computer mouse was made of wood. Douglas Engelbart's team built it in 1964, and it rolled on two metal wheels instead of a ball.",
+  },
+  {
+    topic: "Computer History",
+    text: "The first website went online in 1991, made by Tim Berners-Lee. A copy of it is still online today at info.cern.ch.",
+  },
+];
+let facts = allFacts.slice();
+
 //SVG is a way to draw shapes on a webpage using code and stays sharp at any size. the vine needs it for smooth curves, measure the line, and make it look like its growing.
 //the label that means SVG drawing stuff
 const svgNS = "http://www.w3.org/2000/svg";
@@ -41,6 +91,23 @@ stem.setAttribute("stroke-width", vine.thickness);
 stem.setAttribute("stroke-linecap", "round");
 svg.append(stem, leafGroup);
 document.body.prepend(svg);
+
+const factBack = document.createElement("div");
+factBack.id = "factback";
+factBack.innerHTML = `
+  <div id="factcard" role="dialog" aria-modal="true" aria-labelledby="facttitle">
+    <p class="badge" id="facttopic"></p>
+    <h2 id="facttitle">Fun Fact!</h2>
+    <p id="facttext"></p>
+    <p id="factcount"></p>
+    <button class="button1" id="factclose">Close</button>
+  </div>
+`;
+document.body.append(factBack);
+const factTopic = document.getElementById("facttopic");
+const factText = document.getElementById("facttext");
+const factCount = document.getElementById("factcount");
+const factClose = document.getElementById("factclose");
 
 //checks with the visitors device which asks stuff that @media might as well
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
@@ -114,7 +181,13 @@ function makeLeaf(at, side) {
   //the holder places the leaf and the shape does the pop-in animation
   holder.append(shape);
   leafGroup.append(holder);
-  return { at: at, el: holder };
+  const rad = (angle * Math.PI) / 180;
+  return {
+    at: at,
+    el: holder,
+    x: p.x + Math.cos(rad) * 13 * size,
+    y: p.y + Math.sin(rad) * 13 * size,
+  };
 }
 
 //draws the whole vine from scratch
@@ -264,6 +337,119 @@ function frame() {
   requestAnimationFrame(frame);
 }
 
+//did the mouseland on something solid like a card, link, or button?
+function onBox(el) {
+  const boxes =
+    ".vinestep, .introbox, .statbox, .card, .navbar, .footer, a, button, iframe, #factback";
+  return el.closest(boxes) !== null;
+}
+
+//which leaf is the mouse on?
+function leafAt(clientX, clientY) {
+  const s = svg.getBoundingClientRect();
+  const x = clientX - s.left;
+  const y = clientY - s.top;
+  let best = -1;
+  let bestDistance = 22;
+  for (let i = 0; i < leaves.length; i++) {
+    const distance = Math.hypot(leaves[i].x - x, leaves[i].y - y);
+    if (grown >= leaves[i].at && distance < bestDistance) {
+      best = i;
+      bestDistance = distance;
+    }
+  }
+  return best;
+}
+
+//grows the leaf if your mouse is hovering over it or not
+function setHot(leaf) {
+  //!== means not equal to. the opposite of ===
+  if (hotLeaf !== null) {
+    hotLeaf.el.classList.remove("hot");
+  }
+  if (leaf !== null) {
+    leaf.el.classList.add("hot");
+  }
+  hotLeaf = leaf;
+  document.body.classList.toggle("leafhover", leaf !== null);
+}
+
+//makes 24 little glowing dots at the spot the leaf was then they fly out
+function firework(x, y) {
+  const colors = ["#8fe3d6", "#16912d", "#e6f4f1", "#f7d046", "#3b8c92"];
+  const count = 24;
+  for (let i = 0; i < count; i++) {
+    const spark = document.createElement("div");
+    spark.className = "spark";
+    spark.style.left = `${x}px`;
+    spark.style.top = `${y}px`;
+    spark.style.color = colors[i % colors.length];
+    document.body.append(spark);
+
+    const angle = (i / count) * Math.PI * 2;
+    const distance = 60 + Math.random() * 70;
+    const dx = Math.cos(angle) * distance;
+    const dy = Math.sin(angle) * distance;
+    const move = spark.animate(
+      [
+        { transform: "translate(0, 0) scale(1)", opacity: 1 },
+        { transform: `translate(${dx}px, ${dy}px) scale(0.3)`, opacity: 0 },
+      ],
+      { duration: 700, easing: "cubic-bezier(0.1, 0.8, 0.3, 1)" },
+    );
+    move.onfinish = () => spark.remove();
+  }
+}
+
+//picks a random fact that hasint been showed yet
+function pickFact() {
+  if (facts.length === 0) {
+    facts = allFacts.filter((fact) => fact !== lastFact);
+  }
+  const i = Math.floor(Math.random() * facts.length);
+  lastFact = facts.splice(i, 1)[0];
+  return lastFact;
+}
+
+//puts a fact into the popup card and then shows it
+function openCard() {
+  const fact = pickFact();
+  factTopic.textContent = fact.topic;
+  factText.textContent = fact.text;
+  if (facts.length === 0) {
+    factCount.textContent = `Leaves popped: ${popped} | You found all ${allFacts.length} facts!`;
+  } else {
+    factCount.textContent = `Leaves popped: ${popped} | Facts left: ${facts.length}`;
+  }
+  factBack.classList.add("open");
+  factClose.focus({ preventScroll: true });
+}
+
+//hides the funfact card and lets you pop leaves again
+function closeCard() {
+  factBack.classList.remove("open");
+  cardOpen = false;
+}
+
+//this runs when you click a leaf and does the removing of it from the vine
+function popLeaf(i) {
+  const leaf = leaves[i];
+  const s = svg.getBoundingClientRect();
+  leaves.splice(i, 1);
+  setHot(null);
+  leaf.el.classList.add("popped");
+  setTimeout(() => leaf.el.remove(), 400);
+  popped = popped + 1;
+  cardOpen = true;
+
+  if (reduceMotion.matches) {
+    openCard();
+  } else {
+    firework(leaf.x + s.left, leaf.y + s.top);
+    setTimeout(openCard, 450);
+  }
+}
+
 //listeners
 //watches for the page changing size
 new ResizeObserver(() => {
@@ -280,6 +466,40 @@ phone.addEventListener("change", () => {
 //watches for everything on the page finished loading
 window.addEventListener("load", () => {
   needsBuild = true;
+});
+
+//listends to the whole page
+document.addEventListener("click", (e) => {
+  if (cardOpen || onBox(e.target)) {
+    return;
+  }
+  const i = leafAt(e.clientX, e.clientY);
+  if (i !== -1) {
+    popLeaf(i);
+  }
+});
+//listens to the mouse moving and runs whenever the mouse moves
+document.addEventListener("mousemove", (e) => {
+  if (cardOpen || onBox(e.target)) {
+    setHot(null);
+    return;
+  }
+  const i = leafAt(e.clientX, e.clientY);
+  setHot(i === -1 ? null : leaves[i]);
+});
+//listens to when you click on the blurry background
+factBack.addEventListener("click", (e) => {
+  if (e.target === factBack) {
+    closeCard();
+  }
+});
+//runs closeCard when clicked
+factClose.addEventListener("click", closeCard);
+//same with the esc key
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && factBack.classList.contains("open")) {
+    closeCard();
+  }
 });
 
 //starts the animation loop

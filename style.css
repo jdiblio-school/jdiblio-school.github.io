@@ -466,11 +466,97 @@ a .playcard:hover {
 
 .leaf path {
   transform: scale(0);
-  transition: transform 0.4s cubic-bezier(0.3, 1.6, 0.5, 1);
+  transition:
+    transform 0.4s cubic-bezier(0.3, 1.6, 0.5, 1),
+    opacity 0.4s;
 }
 
 .leaf.grown path {
   transform: scale(1);
+}
+
+.leaf.grown.hot path {
+  transform: scale(1.35);
+}
+
+.leaf.grown.popped path {
+  transform: scale(2);
+  opacity: 0;
+}
+
+.leafhover {
+  cursor: pointer;
+}
+
+.spark {
+  position: fixed;
+  z-index: 40;
+  width: 8px;
+  height: 8px;
+  margin: -4px 0 0 -4px;
+  border-radius: 50%;
+  background-color: currentColor;
+  box-shadow: 0 0 10px 2px currentColor;
+  pointer-events: none;
+}
+
+#factback {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  background-color: rgba(10, 31, 46, 0.6);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.3s,
+    visibility 0.3s;
+}
+
+#factback.open {
+  opacity: 1;
+  visibility: visible;
+}
+
+#factcard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 420px;
+  padding: 25px;
+  text-align: center;
+  background-color: #12354a;
+  border: 5px double #8fe3d6;
+  border-radius: 16px;
+  box-shadow: 6px 6px 0 #0a1f2e;
+  transform: scale(0.6);
+  transition: transform 0.4s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+#factback.open #factcard {
+  transform: scale(1);
+}
+
+#factcount {
+  margin-top: 0;
+  font-size: 13px;
+  color: #8fe3d6;
+}
+
+#factclose {
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #factback,
+  #factcard {
+    transition: none;
+  }
 }
 
 @media (max-width: 600px) {
